@@ -1,0 +1,14 @@
+# منفذ الخادم
+PORT=3000
+
+# عنوان الاستماع (0.0.0.0 لكل الواجهات)
+HOST=0.0.0.0
+
+# مسار ملف قاعدة البيانات
+DATABASE_PATH=./data/school.db
+
+# production عند النشر
+NODE_ENV=development
+
+# true خلف HTTPS فقط
+COOKIE_SECURE=false
