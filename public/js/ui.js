@@ -1,4 +1,4 @@
-/* أدوات الواجهة: أيقونات، تنسيق، تنبيهات، نوافذ */
+
 
 export const esc = (value) => String(value ?? '')
   .replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
@@ -47,7 +47,7 @@ export const brandMark = `<svg viewBox="0 0 64 64" aria-hidden="true">
   <path d="M52 26v14" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".65"/>
 </svg>`;
 
-/* ------------------------------- تنسيق ---------------------------------- */
+
 const AR = 'ar-EG-u-nu-latn';
 const dateFmt = new Intl.DateTimeFormat(AR, { day: 'numeric', month: 'long', year: 'numeric' });
 const weekdayFmt = new Intl.DateTimeFormat(AR, { weekday: 'long', day: 'numeric', month: 'long' });
@@ -78,7 +78,7 @@ export function todayIso() {
   return new Date(d.getTime() - off * 60000).toISOString().slice(0, 10);
 }
 
-/* ------------------------------ التنبيهات -------------------------------- */
+
 export function toast(message, type = 'info') {
   const host = document.getElementById('toasts');
   if (!host) return;
@@ -94,11 +94,8 @@ export function toast(message, type = 'info') {
   }, 3200);
 }
 
-/* ------------------------------- النوافذ -------------------------------- */
-/**
- * نافذة نموذج قابلة لإعادة الاستخدام.
- * onSubmit(values, helpers) — ارمِ ApiError لإظهار الأخطاء بجانب الحقول.
- */
+
+
 export function openSheet({ title, sub = '', bodyHTML, submitLabel = 'حفظ', cancelLabel = 'إلغاء', onSubmit, wide = false }) {
   const dialog = document.createElement('dialog');
   dialog.className = 'sheet';
@@ -196,7 +193,7 @@ export function confirmDialog({ title, message, confirmLabel = 'تأكيد', dan
   });
 }
 
-/* ------------------------------ عناصر جاهزة ------------------------------ */
+
 export const statusLabels = { present: 'حاضر', absent: 'غائب', late: 'متأخر', excused: 'بعذر' };
 export const assessmentLabels = {
   quiz: 'اختبار قصير', homework: 'واجب', project: 'مشروع', monthly: 'اختبار شهري', final: 'اختبار نهائي',

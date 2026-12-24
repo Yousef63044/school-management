@@ -1,13 +1,13 @@
 'use strict';
 const { ApiError } = require('./errors');
 
-/** معرفات المقررات التي يدرّسها المستخدم (للمعلم). */
+
 function teacherCourseIds(db, user) {
   if (!user || user.role !== 'teacher' || !user.teacher_id) return [];
   return db.prepare('SELECT id FROM courses WHERE teacher_id = ?').all(user.teacher_id).map((r) => r.id);
 }
 
-/** يرمي خطأ 403 إن لم يكن المقرر ضمن مقررات المعلم. */
+
 function assertCourseAccess(db, user, courseId) {
   if (user.role === 'admin') return;
   const ids = teacherCourseIds(db, user);

@@ -1,4 +1,4 @@
-/* عميل واجهة البرمجة: طلبات JSON مع كوكي الجلسة ومعالجة أخطاء موحّدة */
+
 
 export class ApiError extends Error {
   constructor(message, { status = 0, code = 'error', fields = null } = {}) {

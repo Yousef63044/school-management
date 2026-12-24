@@ -78,10 +78,7 @@ function idParam(value, label = 'المعرّف') {
   return v;
 }
 
-/**
- * مُدقّق يجمع كل أخطاء الحقول ثم يرميها مرة واحدة (422)،
- * حتى تعرض الواجهة الخطأ بجانب كل حقل بدلًا من الأول فقط.
- */
+
 class Validator {
   constructor(body = {}) {
     this.body = body || {};

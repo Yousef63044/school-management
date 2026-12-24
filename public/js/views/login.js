@@ -1,4 +1,4 @@
-/* شاشة تسجيل الدخول */
+
 import { api } from '../api.js';
 import { brandMark, esc, icon } from '../ui.js';
 

@@ -16,7 +16,7 @@ module.exports = (db) => {
     return course;
   }
 
-  /** كشف الحصة: قائمة الطلاب مع حالة الحضور المسجّلة (أو null). */
+  
   router.get('/session', (req, res) => {
     const courseId = v.idParam(req.query.course_id, 'معرّف المقرر');
     assertCourseAccess(db, req.user, courseId);
@@ -33,7 +33,7 @@ module.exports = (db) => {
     res.json({ data: { course, date, roster } });
   });
 
-  /** حفظ الحصة كاملة (upsert لكل طالب). */
+  
   router.post('/session', requireRole('admin', 'teacher'), (req, res) => {
     const body = req.body || {};
     const val = new v.Validator(body);
@@ -71,7 +71,7 @@ module.exports = (db) => {
     res.json({ data: { saved, errors, date, course_id: courseId } });
   });
 
-  /** قائمة سجلات الحضور مع فلاتر. */
+  
   router.get('/', (req, res) => {
     const where = [];
     const params = [];
@@ -101,7 +101,7 @@ module.exports = (db) => {
     res.json({ data: rows, meta: { page, per_page: perPage, total, pages: Math.max(1, Math.ceil(total / perPage)) } });
   });
 
-  /** ملخّص حضور المقرر: نسبة كل طالب + الحصص المتاحة. */
+  
   router.get('/summary', (req, res) => {
     const courseId = v.idParam(req.query.course_id, 'معرّف المقرر');
     assertCourseAccess(db, req.user, courseId);

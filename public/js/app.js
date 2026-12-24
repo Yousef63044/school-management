@@ -1,4 +1,4 @@
-/* الهيكل العام: القائمة الجانبية، الشريط العلوي، والتوجيه */
+
 import { api, ApiError } from './api.js';
 import { state } from './store.js';
 import { icon, brandMark, esc, initials, roleLabels, toast } from './ui.js';
@@ -113,7 +113,7 @@ function bindShell() {
   document.querySelectorAll('.nav-item').forEach((a) => a.addEventListener('click', close));
 
   document.getElementById('logout')?.addEventListener('click', async () => {
-    try { await api.post('/api/auth/logout', {}); } catch { /* تجاهل */ }
+    try { await api.post('/api/auth/logout', {}); } catch {  }
     state.user = null;
     renderLogin();
   });

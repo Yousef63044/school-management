@@ -91,7 +91,7 @@ module.exports = (db) => {
     }
     const info = db.prepare(`INSERT INTO courses (code, name, teacher_id, class_name, term, weekly_hours, room, capacity)
                              VALUES (@code, @name, @teacher_id, @class_name, @term, @weekly_hours, @room, @capacity)`).run(payload);
-    // تسجيل طلاب الصف تلقائيًا
+    
     const added = db.prepare(`INSERT OR IGNORE INTO enrollments (student_id, course_id)
                               SELECT id, ? FROM students WHERE class_name = ? AND status = 'active'`)
       .run(info.lastInsertRowid, payload.class_name).changes;
@@ -136,7 +136,7 @@ module.exports = (db) => {
     res.json({ data: { deleted: true, id } });
   });
 
-  /* سجل الطلاب في المقرر */
+  
   router.post('/:id/students', requireRole('admin'), (req, res) => {
     const courseId = v.idParam(req.params.id, 'معرّف المقرر');
     const studentId = v.int(req.body || {}, 'student_id', { label: 'الطالب', required: true, min: 1 });

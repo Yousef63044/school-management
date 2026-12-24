@@ -1,4 +1,4 @@
-/* لوحة التحكم: مؤشرات + رسوم تلخّص بيانات المدرسة */
+
 import { api } from '../api.js';
 import { state } from '../store.js';
 import { barChartH, columnsChart, donutChart, legend } from '../charts.js';

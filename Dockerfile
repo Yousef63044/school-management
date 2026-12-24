@@ -2,7 +2,7 @@ FROM node:22-slim
 
 WORKDIR /app
 
-# تثبيت الاعتماديات أولًا للاستفادة من طبقات التخزين المؤقت
+
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev
 

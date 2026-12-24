@@ -1,4 +1,4 @@
-/* الطلاب: قائمة، بحث، إضافة/تعديل، وصفحة تفاصيل */
+
 import { api } from '../api.js';
 import { state } from '../store.js';
 import {
@@ -15,7 +15,7 @@ export async function render(outlet, { param, navigate }) {
   return renderList(outlet, navigate);
 }
 
-/* ------------------------------- القائمة -------------------------------- */
+
 async function renderList(outlet, navigate) {
   outlet.innerHTML = `
     <div class="page-head">
@@ -169,7 +169,7 @@ function bindRowActions(host, reload) {
   });
 }
 
-/* -------------------------------- النموذج -------------------------------- */
+
 export function studentForm({ student = null, onDone } = {}) {
   const editing = Boolean(student);
   const body = `
@@ -266,7 +266,7 @@ export function studentForm({ student = null, onDone } = {}) {
   });
 }
 
-/* -------------------------------- التفاصيل ------------------------------- */
+
 async function renderDetail(outlet, id, navigate) {
   const { data } = await api.get(`/api/students/${id}`);
   const s = data.student;

@@ -1,9 +1,5 @@
 'use strict';
-/**
- * بيانات تجريبية واقعية (72 طالبًا، 6 معلمين، 9 مقررات، درجات وحضور 8 أسابيع).
- * التشغيل:  npm run db:reset
- * البذرة ثابتة (seed) حتى تبدو الأرقام والرسوم متطابقة في كل مرة.
- */
+
 const fs = require('node:fs');
 const path = require('node:path');
 const { openDatabase, DB_PATH } = require('./index');
@@ -23,7 +19,7 @@ if (already > 0) {
   process.exit(0);
 }
 
-/* ------------------------------ عشوائية ثابتة ------------------------------ */
+
 function mulberry32(a) {
   return function () {
     a |= 0; a = (a + 0x6d2b79f5) | 0;
@@ -44,7 +40,7 @@ const round2 = (v) => Math.round(v * 2) / 2;
 const iso = (d) => new Date(d).toISOString().slice(0, 10);
 const daysAgo = (n) => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - n); return d; };
 
-/* ------------------------------ أسماء عربية ------------------------------- */
+
 const maleFirst = ['أحمد', 'محمود', 'يوسف', 'عمر', 'خالد', 'علي', 'مصطفى', 'حسن', 'إبراهيم', 'طارق',
   'سيف', 'زياد', 'آدم', 'مروان', 'بلال', 'أنس', 'كريم', 'حمزة', 'ياسين', 'رامي',
   'شادي', 'فادي', 'معاذ', 'نور الدين', 'عبد الله', 'مؤمن', 'حازم', 'جاسر'];
@@ -55,7 +51,7 @@ const family = ['عبد الرحمن', 'الشريف', 'حسنين', 'منصور
   'عاشور', 'الديب', 'الشامي', 'الحلبي', 'قاسم', 'زيدان', 'الطيب', 'بركات', 'غانم', 'سعادة',
   'الخولي', 'النجار', 'الحداد', 'سليم', 'الشعراوي', 'بدوي', 'الجزار', 'الرفاعي', 'عبد الغني'];
 
-/* ------------------------------ المعلمون --------------------------------- */
+
 const teachers = [
   { full_name: 'خالد المنصوري', email: 'khaled.mansour@school.test', subject: 'الرياضيات', phone: '0100 234 5678', hire_date: '2016-09-01' },
   { full_name: 'سلمى الشريف', email: 'salma.sherif@school.test', subject: 'اللغة العربية', phone: '0111 908 4432', hire_date: '2018-02-15' },
@@ -65,7 +61,7 @@ const teachers = [
   { full_name: 'رنا الخولي', email: 'rana.kholi@school.test', subject: 'الحاسب الآلي', phone: '0114 660 3312', hire_date: '2021-02-20' },
 ];
 
-/* ------------------------------ المقررات --------------------------------- */
+
 const TERM = '2026/2027 — الفصل الأول';
 const classes = [
   {
@@ -101,7 +97,7 @@ const ASSESSMENTS = [
 ];
 
 const seed = db.transaction(() => {
-  /* المستخدمون أولًا حتى تُنسب الدرجات والحضور إليهم */
+  
   const insUser = db.prepare(`INSERT INTO users (name, email, password_hash, role, teacher_id)
                               VALUES (?, ?, ?, ?, ?)`);
   const insTeacher = db.prepare(`INSERT INTO teachers (full_name, email, phone, subject, hire_date, status)
@@ -121,7 +117,7 @@ const seed = db.transaction(() => {
     teacherUserIds[u.teacherIdx] = id;
   }
 
-  /* المقررات */
+  
   const insCourse = db.prepare(`INSERT INTO courses (code, name, teacher_id, class_name, term, weekly_hours, room, capacity)
                                 VALUES (?, ?, ?, ?, ?, ?, ?, 30)`);
   const courseRows = [];
@@ -132,7 +128,7 @@ const seed = db.transaction(() => {
     }
   }
 
-  /* الطلاب + التسجيل */
+  
   const insStudent = db.prepare(`INSERT INTO students (student_no, full_name, gender, birth_date, class_name,
                                                        guardian_name, guardian_phone, status, enrolled_at)
                                  VALUES (?, ?, ?, ?, ?, ?, ?, 'active', ?)`);
@@ -165,7 +161,7 @@ const seed = db.transaction(() => {
     }
   }
 
-  /* الدرجات */
+  
   const insGrade = db.prepare(`INSERT INTO grades (enrollment_id, assessment, title, score, max_score, graded_at, created_by)
                                VALUES (?, ?, ?, ?, ?, ?, ?)`);
   for (const s of students) {
@@ -179,11 +175,11 @@ const seed = db.transaction(() => {
     }
   }
 
-  /* الحضور: حصتان أسبوعيًا لكل مقرر على مدى 8 أسابيع */
+  
   const insAtt = db.prepare(`INSERT OR IGNORE INTO attendance (enrollment_id, session_date, status, recorded_by)
                              VALUES (?, ?, ?, ?)`);
   const today = daysAgo(0);
-  const courseWeekdays = courseRows.map((_, idx) => [0, 2 + (idx % 2)]); // الأحد + (الثلاثاء/الأربعاء)
+  const courseWeekdays = courseRows.map((_, idx) => [0, 2 + (idx % 2)]); 
   const sessionDates = courseRows.map((_, idx) => {
     const dates = [];
     for (let back = 55; back >= 0; back--) {
@@ -197,7 +193,7 @@ const seed = db.transaction(() => {
   courseRows.forEach((course, idx) => {
     const roster = students.filter((s) => s.class_name === course.class_name);
     const recorder = teacherUserIds[course.teacher] || adminId;
-    // ترتيب المقرر داخل صفه يطابق ترتيب تسجيل الطالب في مقررات صفه
+    
     const localIndex = courseRows.filter((c) => c.class_name === course.class_name).indexOf(course);
     for (const date of sessionDates[idx]) {
       for (const s of roster) {
@@ -211,7 +207,7 @@ const seed = db.transaction(() => {
     }
   });
 
-  /* سجل النشاط */
+  
   const insLog = db.prepare(`INSERT INTO activity_log (user_id, user_name, action, entity, entity_label, created_at)
                              VALUES (?, ?, ?, ?, ?, ?)`);
   const logSeed = [

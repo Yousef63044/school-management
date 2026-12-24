@@ -1,4 +1,4 @@
-/* المعلمون: قائمة هيئة التدريس + إضافة/تعديل (للمدير) */
+
 import { api } from '../api.js';
 import { state } from '../store.js';
 import {

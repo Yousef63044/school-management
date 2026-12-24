@@ -1,4 +1,4 @@
-/* الحضور: كشف الحصة وحفظها + ملخّص حضور المقرر */
+
 import { api } from '../api.js';
 import { emptyState, esc, fmtDate, fmtNum, fmtPct, icon, initials, progressCell, statusLabels, toast, todayIso } from '../ui.js';
 

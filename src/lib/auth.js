@@ -62,7 +62,7 @@ function userFromToken(db, token) {
   return row || null;
 }
 
-/** يقرأ الجلسة من الكوكي ويضع req.user إن وُجد. */
+
 function attachUser(db) {
   return (req, _res, next) => {
     const token = parseCookies(req.headers.cookie || '')[COOKIE];

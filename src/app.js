@@ -11,7 +11,7 @@ function createApp({ db = getDb(), root = path.join(__dirname, '..') } = {}) {
   app.set('trust proxy', 1);
   app.use(express.json({ limit: '200kb' }));
 
-  // ترويسات أمان أساسية
+  
   app.use((req, res, next) => {
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Referrer-Policy', 'same-origin');
@@ -37,7 +37,7 @@ function createApp({ db = getDb(), root = path.join(__dirname, '..') } = {}) {
   api.use((_req, _res, next) => next(ApiError.notFound('المسار غير موجود')));
   app.use('/api', api);
 
-  // الواجهة
+  
   const publicDir = path.join(root, 'public');
   app.use(express.static(publicDir, { extensions: ['html'], maxAge: '1h', setHeaders(res, file) {
     if (file.endsWith('.woff2')) res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
@@ -47,7 +47,7 @@ function createApp({ db = getDb(), root = path.join(__dirname, '..') } = {}) {
     res.sendFile(path.join(publicDir, 'index.html'));
   });
 
-  // معالج الأخطاء
+  
   app.use((err, req, res, _next) => {
     if (err instanceof ApiError) {
       return res.status(err.status).json({

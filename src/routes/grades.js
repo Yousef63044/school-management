@@ -46,7 +46,7 @@ module.exports = (db) => {
     res.json({ data: rows, meta: { page, per_page: perPage, total, pages: Math.max(1, Math.ceil(total / perPage)) } });
   });
 
-  /** الحفظ الجماعي لشاشة إدخال الدرجات: upsert لكل طالب. */
+  
   router.post('/bulk', requireRole('admin', 'teacher'), (req, res) => {
     const body = req.body || {};
     const val = new v.Validator(body);

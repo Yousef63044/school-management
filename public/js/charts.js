@@ -1,4 +1,4 @@
-/* رسوم SVG خفيفة بلا مكتبات: تُقرأ على شاشة هاتف بعرض 360 بكسل */
+
 
 const INK = '#0f1b24';
 const MUTED = '#67788a';
@@ -6,7 +6,7 @@ const TRACK = '#eef1f5';
 
 const pct = (v) => `${Math.round(v)}%`;
 
-/** أشرطة أفقية — تبدأ من اليمين (اتجاه القراءة العربي) */
+
 export function barChartH(items, { max = 100, format = pct, color = 'var(--primary)', height = 36 } = {}) {
   if (!items.length) return '<p class="chart__empty">لا توجد بيانات بعد</p>';
   const W = 360;
@@ -31,7 +31,7 @@ export function barChartH(items, { max = 100, format = pct, color = 'var(--prima
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="مخطط أشرطة أفقي">${rows}</svg>`;
 }
 
-/** أعمدة أسبوعية — الأقدم على اليمين، والقيمة فوق كل عمود */
+
 export function columnsChart(items, { max = 100, format = pct, color = 'var(--primary)' } = {}) {
   if (!items.length) return '<p class="chart__empty">لا توجد بيانات بعد</p>';
   const W = 360;
@@ -39,7 +39,7 @@ export function columnsChart(items, { max = 100, format = pct, color = 'var(--pr
   const top = 22;
   const bottom = 26;
   const plotH = H - top - bottom;
-  const list = [...items].reverse(); // الأقدم على اليمين
+  const list = [...items].reverse(); 
   const slot = (W - 4) / list.length;
   const barW = Math.min(26, slot * 0.56);
 
@@ -66,7 +66,7 @@ export function columnsChart(items, { max = 100, format = pct, color = 'var(--pr
     <line x1="2" y1="${top + plotH}" x2="${W - 2}" y2="${top + plotH}" stroke="#d3dae3" stroke-width="1"/></svg>`;
 }
 
-/** حلقة نسب + قيمة في المركز */
+
 export function donutChart(segments, { centerValue = '', centerLabel = '', size = 208 } = {}) {
   const total = segments.reduce((sum, s) => sum + (Number(s.value) || 0), 0);
   const R = 74;

@@ -1,4 +1,4 @@
-/* المقررات: بطاقات، تفاصيل المقرر، وسجل الطلاب */
+
 import { api } from '../api.js';
 import { state } from '../store.js';
 import {
@@ -151,7 +151,7 @@ function courseForm({ course = null, teachers = [], onDone }) {
   });
 }
 
-/* ------------------------------- التفاصيل -------------------------------- */
+
 async function renderDetail(outlet, id, navigate) {
   const { data } = await api.get(`/api/courses/${id}`);
   const { course, roster, assessments, recent_sessions } = data;
